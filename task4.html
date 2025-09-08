@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grand Theft Auto VI</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #000;
+      color: white;
+    }
+    header {
+      background: #000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      border-bottom: 1px solid #222;
+    }
+    header nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+    }
+    header nav a:hover {
+      color: #f8b400;
+      transition: 0.3s;
+    }
+    .btn {
+      background: #f8b400;
+      color: black;
+      padding: 10px 18px;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 5px;
+    }
+    .main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #000;
+    }
+    .main img {
+      width: 65%;
+    }
+    .content {
+      width: 35%;
+      padding: 50px;
+    }
+    .content h1 {
+      font-size: 2em;
+      margin-bottom: 20px;
+    }
+    .content button {
+      background: transparent;
+      border: 2px solid white;
+      padding: 12px 20px;
+      font-size: 16px;
+      color: white;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    .content button:hover {
+      background: #f8b400;
+      border-color: #f8b400;
+      color: black;
+      transition: 0.3s;
+    }
+    .dots {
+      text-align: left;
+      margin-top: 20px;
+    }
+    .dot {
+      height: 12px;
+      width: 12px;
+      margin: 0 4px;
+      background-color: gray;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .active {
+      background-color: white;
+    }
+    .newswire {
+      padding: 50px;
+      background: #111;
+      color: white;
+    }
+
+    .newswire h2 {
+      font-size: 1.8em;
+      margin-bottom: 30px;
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .news-card {
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+
+    .news-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .news-card img {
+      width: 100%;
+      display: block;
+    }
+
+    .news-content {
+      padding: 15px;
+    }
+
+    .news-content .meta {
+      font-size: 0.9em;
+      color: gray;
+      margin-bottom: 10px;
+    }
+
+    .news-content h3 {
+      font-size: 1.1em;
+      line-height: 1.4;
+    }
+    @media (max-width: 768px) {
+      .main {
+        flex-direction: column;
+        text-align: center;
+      }
+      .main img, .content {
+        width: 100%;
+        padding: 20px;
+      }
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 30px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #fff;
+      background: transparent;        
+      border: 2px solid #fff;         
+      border-radius: 30px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    } 
+    .btn:hover {
+      background: #fff;              
+      color: #000;                    
+    }
+    footer {
+      padding: 30px 60px;
+      background: #000;
+      font-size: 14px;
+    }
+    .footer-top {
+      display: flex;
+      justify-content: flex-start;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .footer-top a {
+      color: #fff;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .footer-top a:hover {
+      text-decoration: underline;
+    }
+    .footer-mid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .footer-mid a {
+      color: #ccc;
+      text-decoration: none;
+    }
+
+    .footer-mid a:hover {
+      text-decoration: underline;
+    }
+
+    
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      border-top: 1px solid #222;
+      padding-top: 15px;
+    }
+
+    .footer-bottom .left {
+      color: #aaa;
+    }
+
+    .footer-bottom .locations {
+      color: #aaa;
+      display: flex;
+      gap: 15px;
+    }
+
+    .footer-bottom .right {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .footer-bottom .right a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 20px;
+    }
+
+    .footer-bottom .right a:hover {
+      color: #f5c518;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTexAFFe1QiaNIbPmTcAgouVPaGioZaTPBI5A&s" alt="Rockstar Logo" height="130">
+    </div>
+    <nav>
+      <a href="#">Games</a>
+      <a href="#">Newswire</a>
+      <a href="#">Videos</a>
+      <a href="#">Downloads</a>
+      <a href="#">Store</a>
+      <a href="#">Support</a>
+    </nav>
+    <a href="#" class="btn">GET LAUNCHER</a>
+  </header>
+  <div class="main">
+    <img src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FJason_and_Lucia_02_With_Logos_landscape.93ab5523.jpg&w=3840&q=75"alt="GTA VI">
+    <div class="content">
+      <h1>Grand Theft Auto VI<br>Watch Trailer 2 Now</h1>
+      <button>LEARN MORE</button>
+      <div class="dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+  </div>
+
+  <section class="newswire">
+    <h2>Newswire</h2>
+    <div class="news-grid">
+
+      <div class="news-card">
+        <img src="https://cdn.wallpapersafari.com/80/97/iUvrnc.jpg" alt="GTA Giveaway">
+        <div class="news-content">
+          <p class="meta">GTA Online · August 21, 2025</p>
+          <h3>Get Up to GTA$2,000,000 in the GTA Online End of Summer GTA$ Giveaway</h3>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <img src="https://cdn.mos.cms.futurecdn.net/cej6pCsty7CmiPwj4W9peS.jpg" alt="GTA Plus">
+        <div class="news-content">
+          <p class="meta">GTA Online · August 14, 2025</p>
+          <h3>GTA+ Members Can Race Toward Rewards with the Pegassi Torero XO and More</h3>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <img src="https://media-rockstargames-com.akamaized.net/tina-uploads/posts/392947k1892o88/28fa6ff1b754b01d95db77f423371e57bdcfab00.jpg" alt="Drift Week">
+        <div class="news-content">
+          <p class="meta">GTA Online · August 14, 2025</p>
+          <h3>Drift Week Slides into GTA Online with a Free Vehicle and Street-Ready Upgrades</h3>
+          
+        </div>
+      </div>
+       
+    </div>
+  </section>
+  <section class="newswire">
+    
+    <div class="news-grid">
+
+      <div class="news-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrVjvFMXUnB8-lTaINBy1OD2MvGHEGQGFqpA&s" alt="GTA Giveaway">
+        <div class="news-content">
+          <p class="meta">GTA Online · August 8, 2025</p>
+          <h3>Lost Without You by Skream & FLETCH Now Available on CircoLoco Records</h3>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUPjBdw9AxObX4IKv_ZZKwbmDpjVlcO-HtZQ&s" alt="GTA Plus">
+        <div class="news-content">
+          <p class="meta">GTA Online · August 7, 2025</p>
+          <h3>Blaze the Streets in the New Multi-Stripes Livery for the Dewbauchee Rapid GT X</h3>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <img src="https://clan.akamai.steamstatic.com/images/6144970/9786036fc9472855ca8975ef9952420cfcd6c2a6.jpg" alt="Drift Week">
+        <div class="news-content">
+          <p class="meta">GTA Online · August 6, 2025</p>
+          <h3>New GIA Online Community Race Series and Combat Series</h3>
+          
+        </div>
+      </div>
+       
+    </div>
+  </section>
+  <div class="featured">
+    <center><h1>Featured Games</h1></center>
+    <div style="position: relative;">
+        <img src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FJason_and_Lucia_01_With_Logos_landscape.8596f77a.jpg&w=3840&q=75" alt="Grand Theft Auto VI" width="1150px">
+    </div>
+  </div>
+   <div class="container">
+    <center><h1>Subscribe to the Rockstar Games Email List</h1>
+    <p>
+      Sign up for our email newsletter to get info on game announcements and updates,
+      details on special events and offers, and more from Rockstar Games and our affiliates.
+    </p>
+    <a href="#" class="btn">Subscribe Now</a></center>
+     <footer>
+    
+    <div class="footer-top">
+      <a href="#">Contact</a>
+      <a href="#">Careers</a>
+      <a href="#">Community Resources</a>
+      <a href="#">Subscribe</a>
+    </div>
+
+    <div class="footer-mid">
+      <a href="#">Corporate</a>
+      <a href="#">Privacy</a>
+      <a href="#">Cookie Settings</a>
+      <a href="#">Cookie Policy</a>
+      <a href="#">Legal</a>
+      <a href="#">Do Not Sell or Share My Personal Information</a>
+    </div>
+    <div class="footer-bottom">
+      <div class="left">Rockstar Games</div>
+      <div class="locations">
+        <span>New York</span>
+        <span>London</span>
+        <span>Paris</span>
+        <span>Bogotá</span>
+      </div>
+      <div class="right">
+        <a href="#"><i class="fab fa-x-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-twitch"></i></a>
+        <a href="#"><i class="fab fa-discord"></i></a>
+      </div>
+    </div>
+  </footer>
+  
+
+</body>
+</html>
